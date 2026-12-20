@@ -1,0 +1,27 @@
+services:
+  languagetool:
+    image: erikvl87/languagetool
+    container_name: corrige-plus-languagetool
+    ports:
+      - "8010:8010"
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: corrige-plus-backend
+    environment:
+      LANGUAGETOOL_URL: http://languagetool:8010
+    ports:
+      - "8000:8000"
+    depends_on:
+      - languagetool
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: corrige-plus-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
