@@ -7,7 +7,7 @@ type Suggestion = {
 };
 type Result = { suggestions: Suggestion[]; word_count: number; character_count: number };
 
-const API = "http://localhost:8000";
+const API = import.meta.env.VITE_API_URL;
 
 export default function App() {
   const [text, setText] = useState("");
